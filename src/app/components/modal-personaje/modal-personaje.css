@@ -1,0 +1,118 @@
+.modal {
+  width: min(960px, calc(100vw - 2 * var(--s-4)));
+  max-height: calc(100dvh - 2 * var(--s-4));
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-lg);
+  background: transparent;
+  overflow: visible;
+}
+
+.contenido {
+  position: relative;
+  display: grid;
+  max-height: calc(100dvh - 2 * var(--s-4));
+  overflow-y: auto;
+  border-radius: inherit;
+  border: 2px solid var(--c-gold);
+  background: var(--c-surface-2);
+  box-shadow: var(--sh-1);
+}
+
+.cerrar {
+  position: absolute;
+  top: var(--s-3);
+  right: var(--s-3);
+  z-index: 2;
+  background: rgba(7, 13, 31, 0.7);
+}
+
+.escena {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 280px;
+  padding: var(--s-5);
+  overflow: hidden;
+  background: rgba(47, 98, 255, 0.25) 65%, transparent 80%;
+}
+
+.escena img {
+  position: relative;
+  max-height: 340px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.6));
+}
+
+.esfera-grande {
+  --tam: 160px;
+  position: relative;
+}
+
+.datos {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-5);
+}
+
+.sobretitulo {
+  margin: 0;
+  color: var(--c-ki);
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: clamp(2.2rem, 7vw, 3.4rem);
+  color: var(--c-gold);
+}
+
+.atributos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: var(--s-2);
+  margin: 0;
+}
+
+.atributos div {
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--c-border);
+}
+
+dt {
+  color: var(--c-muted);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+dd {
+  margin: 0;
+  font-weight: 800;
+}
+
+.descripcion {
+  margin: 0;
+  color: var(--c-muted);
+  line-height: 1.65;
+}
+
+@media (min-width: 768px) {
+  .contenido {
+    grid-template-columns: 1fr 1.1fr;
+  }
+
+  .escena {
+    min-height: 100%;
+  }
+
+  .datos {
+    padding: var(--s-6);
+  }
+}

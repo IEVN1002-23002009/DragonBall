@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "Dragon Ball: Personajes",
+  "short_name": "Dragon Ball",
+  "description": "Busca personajes del universo Dragon Ball, filtra por raza, compara niveles de poder y consúltalos sin conexión.",
+  "lang": "es-MX",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#070d1f",
+  "theme_color": "#0b1a3a",
+  "categories": ["entertainment", "books"]
+}

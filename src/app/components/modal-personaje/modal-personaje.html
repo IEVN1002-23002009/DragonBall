@@ -1,0 +1,34 @@
+<dialog
+  #dialogo
+  class="modal"
+  aria-modal="true"
+  [attr.aria-labelledby]="'detalle-titulo-' + id"
+  [attr.aria-describedby]="'detalle-desc-' + id"
+  (close)="cerrar.emit()"
+  (click)="alClic($event)"
+>
+  <div class="contenido">
+    <button type="button" class="btn btn-ghost btn-icon cerrar" (click)="cerrarDialogo()" aria-label="Cerrar detalle" autofocus>×</button>
+
+    <div class="escena">
+      @if (imagenesVisibles() && personaje().image && !imagenFallida()) {
+        <img [src]="personaje().image" [alt]="'Imagen de ' + personaje().name" (error)="imagenFallida.set(true)" />
+      } 
+    </div>
+
+    <div class="datos">
+      <p class="sobretitulo">Ficha de combate</p>
+      <h2 [id]="'detalle-titulo-' + id">{{ personaje().name }}</h2>
+
+      <dl class="atributos">
+        <div><dt>Raza</dt><dd>{{ personaje().race | etiqueta: 'raza' }}</dd></div>
+        <div><dt>Género</dt><dd>{{ personaje().gender | etiqueta: 'genero' }}</dd></div>
+        <div><dt>Afiliación</dt><dd>{{ personaje().affiliation | etiqueta: 'afiliacion' }}</dd></div>
+        <div><dt>Ki</dt><dd>{{ personaje().ki || 'Desconocido' }}</dd></div>
+        <div><dt>Ki máximo</dt><dd>{{ personaje().maxKi || 'Desconocido' }}</dd></div>
+      </dl>
+
+      <p class="descripcion" [id]="'detalle-desc-' + id">{{ personaje().description || 'Sin descripción disponible.' }}</p>
+    </div>
+  </div>
+</dialog>

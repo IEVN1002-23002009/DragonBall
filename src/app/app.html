@@ -1,0 +1,112 @@
+<a class="skip-link" href="#catalogo">Saltar al catálogo</a>
+
+<header class="cabecera">
+  <div class="marca">
+    <span class="marca-texto">Dragon Ball <small>Personajes</small></span>
+  </div>
+  <div class="cabecera-acciones">
+    <span class="estado-api" [class.offline]="!pwa.enLinea()">
+      <i aria-hidden="true"></i>{{ pwa.enLinea() ? 'En línea' : 'Sin conexión' }}
+    </span>
+    @if (pwa.puedeInstalar()) {
+      <button type="button" class="btn btn-ki instalar" (click)="pwa.instalar()">
+        <span aria-hidden="true">⬇</span> Instalar app
+      </button>
+    }
+  </div>
+</header>
+
+<app-aviso-pwa />
+
+<main>
+  <section class="hero">
+    <div class="hero-texto">
+      <h1>Personajes</h1>
+    </div>
+  </section>
+
+  <section id="catalogo" class="catalogo" aria-labelledby="catalogo-titulo" #catalogo tabindex="-1">
+    <h2 id="catalogo-titulo" class="sr-only">Lista de personajes</h2>
+
+    <div class="herramientas">
+      <form class="busqueda" role="search" (submit)="$event.preventDefault(); buscar()">
+        <label for="buscar" class="sr-only">Buscar personaje por nombre</label>
+        <span class="lupa" aria-hidden="true">⌕</span>
+        <input
+          id="buscar"
+          type="search"
+          inputmode="search"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Escribe un nombre…"
+          [attr.maxlength]="maxBusqueda"
+          [value]="textoBusqueda()"
+          (input)="alEscribir($event)"
+          [attr.aria-describedby]="avisoBusqueda() ? 'aviso-busqueda' : null"
+        />
+        @if (textoBusqueda()) {
+          <button type="button" class="limpiar" (click)="limpiarBusqueda()" aria-label="Limpiar búsqueda">×</button>
+        }
+        <button type="submit" class="btn btn-primary">Buscar</button>
+      </form>
+    </div>
+    @if (avisoBusqueda()) {
+      <p id="aviso-busqueda" class="aviso">{{ avisoBusqueda() }}</p>
+    }
+    
+    @else if (personajes().length === 0) {
+      <div role="status"> <br>
+        <h3>Ningún guerrero a la vista</h3>
+        <p>No encontramos personajes con esos filtros. Prueba otro nombre o cambia la raza.</p>
+      </div>
+    } @else {
+      <div class="rejilla">
+        @for (personaje of personajes(); track personaje.id) {
+          <app-tarjeta-personaje
+            [personaje]="personaje"
+            [imagenesVisibles]="imagenesVisibles()"
+            (abrir)="abrirDetalle($event)"
+          />
+        }
+      </div>
+
+      @if (totalPaginas() > 1) {
+        <nav class="paginacion" aria-label="Paginación">
+          <button type="button" class="btn btn-ghost" (click)="irPagina(-1)" [disabled]="pagina() <= 1">
+            <span aria-hidden="true">←</span> Anterior
+          </button>
+          <ol class="puntos">
+            @for (n of paginas(); track n) {
+              <li>
+                <button
+                  type="button"
+                  class="punto"
+                  [class.activo]="n === pagina()"
+                  [attr.aria-current]="n === pagina() ? 'page' : null"
+                  [attr.aria-label]="'Página ' + n"
+                  (click)="irAPagina(n)"
+                >{{ n }}</button>
+              </li>
+            }
+          </ol>
+          <span class="pagina-texto">Página {{ pagina() }} de {{ totalPaginas() }}</span>
+          <button type="button" class="btn btn-ghost" (click)="irPagina(1)" [disabled]="pagina() >= totalPaginas()">
+            Siguiente <span aria-hidden="true">→</span>
+          </button>
+        </nav>
+      }
+    }
+  </section>
+</main>
+
+<footer class="pie">
+  <p>
+    Datos e imágenes de
+    <a href="https://web.dragonball-api.com/documentation" target="_blank" rel="noreferrer">Dragon Ball API</a>.
+    Practica de PWA Entornos Virtuales y Negocios
+  </p>
+</footer>
+
+@if (seleccionado(); as personaje) {
+  <app-modal-personaje [personaje]="personaje" [imagenesVisibles]="imagenesVisibles()" (cerrar)="cerrarDetalle()" />
+}

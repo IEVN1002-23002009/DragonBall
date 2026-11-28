@@ -1,0 +1,23 @@
+<button type="button" class="tarjeta" (click)="abrir.emit(personaje())" [attr.aria-label]="'Ver detalle de ' + personaje().name">
+  <div class="imagen">
+    @if (mostrarImagen()) {
+      <img
+        [src]="personaje().image"
+        [alt]="'Imagen de ' + personaje().name"
+        loading="lazy"
+        decoding="async"
+        (error)="imagenFallida.set(true)"
+      />
+    }
+  </div>
+
+  <div class="info">
+    <h3>{{ personaje().name }}</h3>
+    <p class="meta">
+      <span class="etiqueta-raza">{{ personaje().race | etiqueta: 'raza' }}</span>
+      <span>{{ personaje().gender | etiqueta: 'genero' }}</span>
+    </p>
+    <p class="ki"><span>Ki</span><b>{{ personaje().ki || 'Desconocido' }}</b></p>
+    <p class="descripcion">{{ personaje().description || 'Sin descripción disponible.' }}</p>
+  </div>
+</button>
